@@ -1,0 +1,44 @@
+  :root{color-scheme:dark}
+  html,body{margin:0;height:100%;background:#000;overflow:hidden;color:#e8eefc;
+    font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+  #fx{position:fixed;inset:0;pointer-events:none;z-index:2;
+    background:radial-gradient(ellipse at 50% 50%,transparent 52%,rgba(0,0,0,.72) 100%),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 3px)}
+  #bar{position:fixed;left:0;right:0;bottom:0;height:2px;z-index:5;background:rgba(255,255,255,.06)}
+  #bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#f0b070,#9fc8ff)}
+  #pz{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;font-size:34px;color:#fff;opacity:0;pointer-events:none;transition:opacity .35s;text-shadow:0 0 20px #000}
+  #pz.on{opacity:.8}
+  #go{animation:pulse 2.2s ease-in-out infinite}
+  @keyframes pulse{50%{box-shadow:0 0 0 10px rgba(240,176,112,.12)}}
+  #lyric{position:fixed;inset:0;display:flex;align-items:flex-end;justify-content:center;padding:0 8vw 13vh;
+    text-align:center;pointer-events:none;z-index:3}
+  #lyric::before{content:"";position:fixed;left:0;right:0;bottom:0;height:34vh;z-index:-1;
+    background:linear-gradient(to top,rgba(0,0,0,.78),transparent);opacity:var(--sh,0);transition:opacity .8s}
+  .ly{display:flex;flex-direction:column;align-items:center;gap:14px;animation:lyOut var(--d,4s) linear both}
+  .ly i{display:block;width:34px;height:1px;background:linear-gradient(90deg,transparent,rgba(190,215,255,.9),transparent);
+    transform:scaleX(0);animation:ln 1.2s .1s ease forwards}
+  .ly p{margin:0;font:italic 300 clamp(21px,5.6vw,34px)/1.5 Georgia,"Times New Roman",serif;color:#f1f5ff;
+    letter-spacing:.05em;text-shadow:0 0 24px rgba(150,195,255,.55),0 2px 14px rgba(0,0,0,.8)}
+  .ly b{font-weight:inherit;display:inline-block;opacity:0;filter:blur(12px);transform:translateY(10px);
+    animation:wd .9s cubic-bezier(.2,.7,.2,1) forwards;margin:0 .14em}
+  @keyframes wd{to{opacity:1;filter:blur(0);transform:none}}
+  @keyframes ln{to{transform:scaleX(1)}}
+  @keyframes lyOut{0%,86%{opacity:1;filter:blur(0)}100%{opacity:0;filter:blur(8px);transform:translateY(-8px)}}
+  #final{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:28px;opacity:0;pointer-events:none;transition:opacity 1.2s ease}
+  #final.on{opacity:1}
+  #final.on button{pointer-events:auto}
+  button{font:500 14px/1 inherit;color:#cfe0ff;background:rgba(255,255,255,.06);border:1px solid rgba(180,210,255,.35);
+    padding:12px 22px;border-radius:999px;letter-spacing:.08em;cursor:pointer}
+  button:hover{background:rgba(255,255,255,.12)}
+  #start{position:fixed;inset:0;z-index:10;background:#000;display:flex;flex-direction:column;align-items:center;
+    justify-content:center;gap:18px;padding:24px;text-align:center}
+  #start h1{margin:0;font:600 clamp(22px,6vw,34px) ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em;color:#f0b070}
+  #start p{margin:0;color:#8e98ad;font-size:14px;max-width:34ch;line-height:1.6}
+  #go{font-size:16px;padding:14px 34px;color:#1a1208;background:#f0b070;border:0;font-weight:600}
+  #start{background:radial-gradient(ellipse at 50% 38%,#1b1209 0%,#07080b 55%,#000 100%)}
+  #start .logo{font-size:44px;color:#f0b070;text-shadow:0 0 34px rgba(240,176,112,.7);animation:bl 3.6s ease-in-out infinite}
+  @keyframes bl{0%,100%{transform:scaleY(1)}46%{transform:scaleY(1)}50%{transform:scaleY(.08)}54%{transform:scaleY(1)}}
+  #start small{color:#5d6679;font-size:12px;letter-spacing:.06em}
+  #again{margin-top:6px}
